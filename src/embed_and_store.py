@@ -9,10 +9,11 @@ from chromadb import PersistentClient
 load_dotenv()
 OPENAI_API_KEY = os.getenv('OPENAI_API_KEY')
 CHROMA_DIR = os.getenv('CHROMA_DIR', './chroma_db')
+MODEL_NAME = os.getenv('EMBEDDING_MODEL', 'text-embedding-3-small')
 
 # Initialize LangChain embeddings
 emb = OpenAIEmbeddings(
-    model="text-embedding-3-large",  # 3072-dimensional embeddings
+    model= MODEL_NAME,  # 3072-dimensional embeddings
     openai_api_key=OPENAI_API_KEY
 )
 
